@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NER-SAFE | AI Landslide Early Warning</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+
+<header class="navbar">
+  <a class="brand" href="#home">
+    <div class="brand-icon">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M4 25 12.5 9 17 16l4-10L28 25H4Z" stroke="currentColor" stroke-width="2"/><path d="M9 25c3-4 7-4 10 0" stroke="currentColor" stroke-width="2"/></svg>
+    </div>
+    <div><strong>NER<span>-</span>SAFE</strong><small>AI LANDSLIDE EARLY WARNING</small></div>
+  </a>
+  <nav>
+    <a class="active" href="#home">Overview</a>
+    <a href="#map-section">Risk Map</a>
+    <a href="#intelligence">AI Intelligence</a>
+    <a href="#response">Response</a>
+  </nav>
+  <div class="nav-right">
+    <span class="system"><i></i> SYSTEM ONLINE</span>
+    <button class="outline-btn" id="simulateBtn">▶ Simulate</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy reveal">
+    <div class="eyebrow"><span></span> NORTH EASTERN REGION • LIVE COMMAND</div>
+    <h1>Know the risk.<br><em>Move before it moves.</em></h1>
+    <p>NER-SAFE combines rainfall, terrain, soil moisture, satellite intelligence and field observations to predict landslide risk before communities are exposed.</p>
+    <div class="hero-actions">
+      <a class="primary-btn" href="#map-section">Open Risk Map <b>↗</b></a>
+      <a class="text-btn" href="#intelligence">How AI decides <b>↓</b></a>
+    </div>
+    <div class="proof-row">
+      <div><b>1,284</b><span>assets monitored</span></div>
+      <div><b>27</b><span>high-risk zones</span></div>
+      <div><b>98.7%</b><span>data coverage</span></div>
+    </div>
+  </div>
+
+  <div class="hero-visual reveal">
+    <div class="radar-grid"></div>
+    <div class="radar">
+      <div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div>
+      <div class="sweep"></div>
+      <div class="radar-point p1"></div><div class="radar-point p2"></div><div class="radar-point p3"></div>
+      <div class="radar-center"></div>
+    </div>
+    <div class="hero-risk-card">
+      <span>REGIONAL RISK</span><strong id="heroScore">68</strong><small>/ 100</small>
+      <label id="heroStatus">ELEVATED</label>
+    </div>
+    <div class="hero-coordinates">25.67° N &nbsp; 91.88° E<br><small>EAST KHASI HILLS</small></div>
+  </div>
+</section>
+
+<section class="command-head reveal" id="map-section">
+  <div>
+    <div class="eyebrow"><span></span> SITUATIONAL AWARENESS</div>
+    <h2>Regional risk map</h2>
+  </div>
+  <div class="map-status"><i></i> LIVE MODEL OUTPUT <b>•</b> UPDATED 2 MIN AGO</div>
+</section>
+
+<section class="map-layout reveal">
+  <div class="map-panel">
+    <div class="map-toolbar">
+      <div class="map-title"><b>HIMACHAL PRADESH</b><span>REFERENCE STATE • MAP UI PROTOTYPE</span></div>
+      <div class="map-controls">
+        <button class="map-btn active" data-mode="risk">Risk</button>
+        <button class="map-btn" data-mode="rain">Rainfall</button>
+        <button class="map-btn" data-mode="terrain">Terrain</button>
+      </div>
+    </div>
+    <div class="map-stage google-map-stage">
+      <div class="google-map-frame">
+        <iframe
+          id="googleMap"
+          title="Google Maps — Himachal Pradesh reference map"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+          src="https://www.google.com/maps/embed/v1/view?center=31.1048,77.1734&zoom=7&maptype=roadmap&key=YOUR_GOOGLE_MAPS_API_KEY">
+        </iframe>
+        <div class="map-api-note" id="mapApiNote">
+          <b>Google Maps</b>
+          <span>Add your Google Maps Embed API key in <code>index.html</code> to activate the live map.</span>
+        </div>
+      </div>
+
+      <div class="map-overlay">REFERENCE STATE <b>• HIMACHAL PRADESH</b></div>
+
+      <div class="risk-overlay">
+        <button class="risk-marker critical" data-zone="Kullu Valley" data-risk="87%">●</button>
+        <button class="risk-marker high" data-zone="Mandi / Aut" data-risk="76%">●</button>
+        <button class="risk-marker moderate" data-zone="Shimla / Chopal" data-risk="54%">●</button>
+      </div>
+
+      <div class="map-caption">
+        <b>RISK OVERLAY</b>
+        <span><i class="dot critical"></i> Critical <i class="dot high"></i> High <i class="dot moderate"></i> Moderate</span>
+      </div>
+
+      <div class="map-callout">
+        <div class="callout-dot"></div>
+        <div><b id="selectedZone">Kullu Valley</b><span id="selectedRisk">87% landslide probability</span></div>
+        <button id="focusRisk" type="button" title="Focus risk location">↗</button>
+      </div>
+      <div class="north">N</div>
+    </div>    </div>
+  </div>
+
+  <aside class="side-stack">
+    <div class="side-card regional-card">
+      <div class="card-kicker">REGIONAL RISK INDEX <span>LIVE</span></div>
+      <div class="big-risk"><strong id="regionalScore">68</strong><span>/100</span></div>
+      <div class="risk-track"><i id="riskTrack"></i></div>
+      <div class="risk-meta"><span>LOW</span><span>MODERATE</span><b>ELEVATED</b><span>CRITICAL</span></div>
+      <p id="regionalMessage">Rainfall intensity is pushing multiple slopes toward a higher-risk state.</p>
+    </div>
+    <div class="side-card">
+      <div class="card-kicker">TODAY'S SIGNALS</div>
+      <div class="signal"><span>Rainfall / 24h</span><b>82 <small>mm</small></b><em>+18%</em></div>
+      <div class="signal"><span>Soil moisture</span><b>71<small>%</small></b><em>+9%</em></div>
+      <div class="signal"><span>Active alerts</span><b>04</b><em class="warn">2 urgent</em></div>
+    </div>
+  </aside>
+</section>
+
+<section class="intelligence" id="intelligence">
+  <div class="section-intro reveal">
+    <div class="eyebrow"><span></span> EXPLAINABLE AI</div>
+    <h2>From raw signals to a decision.</h2>
+    <p>The model doesn't just raise an alarm. It shows <b>why</b> a location is becoming dangerous.</p>
+  </div>
+  <div class="ai-grid">
+    <div class="ai-visual panel reveal">
+      <div class="panel-head"><span>MODEL CONFIDENCE</span><b>91%</b></div>
+      <div class="confidence-ring"><div><strong>78%</strong><small>LANDSLIDE<br>PROBABILITY</small></div></div>
+      <div class="model-note">Prediction window <b>next 24 hours</b></div>
+    </div>
+    <div class="factors panel reveal">
+      <div class="panel-head"><span>CONTRIBUTING FACTORS</span><b>WEIGHTED</b></div>
+      <div class="factor-row"><div><i class="factor-icon rain">≈</i><span>Rainfall intensity<small>82 mm / 24h</small></span></div><strong>82%</strong><div class="factor-bar"><i style="width:82%"></i></div></div>
+      <div class="factor-row"><div><i class="factor-icon soil">◒</i><span>Soil saturation<small>Sensor network</small></span></div><strong>71%</strong><div class="factor-bar"><i style="width:71%"></i></div></div>
+      <div class="factor-row"><div><i class="factor-icon terrain">⌁</i><span>Terrain susceptibility<small>38° average slope</small></span></div><strong>64%</strong><div class="factor-bar"><i style="width:64%"></i></div></div>
+      <div class="factor-row"><div><i class="factor-icon history">◷</i><span>Historical likelihood<small>12 events / 5 years</small></span></div><strong>57%</strong><div class="factor-bar"><i style="width:57%"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="response-section reveal" id="response">
+  <div class="response-top"><div><div class="eyebrow"><span></span> EMERGENCY OPERATIONS</div><h2>When risk rises, response follows.</h2></div><button class="primary-btn" id="reportBtn">＋ Field Report</button></div>
+  <div class="response-grid">
+    <div class="incident panel">
+      <div class="panel-head"><span>ACTIVE INCIDENTS</span><b>04 EVENTS</b></div>
+      <div class="incident-row"><i class="critical-dot"></i><div><b>NH-5 • Kullu corridor</b><small>Rockfall indicators detected · 12 min</small></div><strong>CRITICAL</strong></div>
+      <div class="incident-row"><i class="high-dot"></i><div><b>Mandi • Aut sector</b><small>Rainfall threshold exceeded · 24 min</small></div><strong>HIGH</strong></div>
+      <div class="incident-row"><i class="mod-dot"></i><div><b>Shimla • Chopal belt</b><small>Soil moisture rising · 41 min</small></div><strong>MODERATE</strong></div>
+    </div>
+    <div class="priority panel">
+      <div class="panel-head"><span>RESPONSE PRIORITY</span><b>AI RANKED</b></div>
+      <div class="priority-row"><b>01</b><span>Kullu corridor<small>8,400 people • road risk</small></span><i><em style="width:92%"></em></i></div>
+      <div class="priority-row"><b>02</b><span>Mandi / Aut<small>3 villages • slope risk</small></span><i><em style="width:76%"></em></i></div>
+      <div class="priority-row"><b>03</b><span>Chopal belt<small>2 roads • saturation</small></span><i><em style="width:58%"></em></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="architecture reveal">
+  <div class="eyebrow"><span></span> THE PLATFORM</div><h2>One intelligence loop.</h2>
+  <div class="arch-flow">
+    <div><b>01</b><strong>Sense</strong><small>Rainfall · Sensors · Satellite</small></div><i>→</i>
+    <div><b>02</b><strong>Understand</strong><small>Terrain · History · Field reports</small></div><i>→</i>
+    <div class="featured"><b>03</b><strong>Predict</strong><small>AI risk probability engine</small></div><i>→</i>
+    <div><b>04</b><strong>Act</strong><small>Alerts · GIS · Response queue</small></div>
+  </div>
+</section>
+</main>
+
+<footer>NER-SAFE • AI-BASED EARLY WARNING & LANDSLIDE RISK MONITORING SYSTEM • HACKATHON PROTOTYPE</footer>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
